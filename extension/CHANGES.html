@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>חוסם מעקב מיילים – התקנה ופירוט השינויים</title>
+	<style>
+		body { font: 17px/1.65 Arial, sans-serif; max-width: 760px; margin: 2em auto; padding: 0 1em; color: #222; }
+		h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.6em; }
+		code { direction: ltr; unicode-bidi: isolate; background: #f1f3f5; padding: 0 .3em; }
+	</style>
+</head>
+<body>
+	<h1>חוסם מעקב מיילים 1.0.0</h1>
+	<p>מבוסס על <a href="https://github.com/trockerapp/trocker">Trocker</a> <bdi>3.5.1</bdi> מאת <bdi>trockerapp</bdi>, ברישיון <bdi>Apache 2.0</bdi> (ראה הקובץ <code>LICENSE</code>). הגרסה במקור: <code>677a7f46add9309820924677e8cbbeda591821ea</code>. זו גרסה עצמאית, שאינה קשורה למפתחי <bdi>Trocker</bdi> ואינה מאושרת על ידם.</p>
+	<h2>התקנה</h2>
+	<ol>
+		<li>חלץ את התיקייה למקום קבוע במחשב. אם תימחק, התוסף יפסיק לעבוד.</li>
+		<li>פתח <code>chrome://extensions</code> והפעל "מצב פיתוח".</li>
+		<li>לחץ "טעינת פריט unpacked" ובחר את התיקייה.</li>
+		<li>רענן את ג'ימייל.</li>
+	</ol>
+	<h2>קבצים ששונו</h2>
+	<ul>
+		<li><code>manifest.json</code> – שם חדש, פעולה בג'ימייל בלבד, הסרת ההרשאות לכל האתרים וההרשאות <code>offscreen</code>, <code>declarativeNetRequestFeedback</code> ו-<code>declarativeNetRequestWithHostAccess</code>, וחסימת חיבורי רשת מרכיב הרקע ומדף ההגדרות.</li>
+		<li><code>service-worker.js</code>, <code>tools.js</code> – הסרת קוד שתלוי בהרשאות שהוסרו, הסרת מסך הביניים של קישורי מעקב, ושמות סמלים חדשים.</li>
+		<li><code>options.html</code>, <code>options.js</code>, <code>style.css</code> – תרגום לעברית ועיצוב מימין לשמאל. תוקן באג מהמקור: הפעלת "רשימות מותאמות" השאירה רשימה ריקה.</li>
+		<li><code>trocker.js</code> – תרגום ההסברים שמוצגים בג'ימייל והתאמת הריווח. מנגנון הזיהוי לא שונה.</li>
+		<li><code>data/DNR_proxy_rules.json</code> – הסרת הכללים של שירותי דואר אחרים.</li>
+		<li><code>img/</code> – כל הסמלים הוחלפו בסמלים מקוריים.</li>
+	</ul>
+	<h2>קבצים שלא שונו</h2>
+	<p><code>click-heuristics.js</code>, <code>tracker-data.js</code>, <code>lists.js</code>, <code>url-redact.js</code></p>
+	<h2>קבצים שהוסרו</h2>
+	<p><code>bypasser.*</code>, <code>updated.html</code>, <code>offscreen.*</code>, <code>tests/</code>, <code>_locales/</code>, <code>DNR_bypass_redirects.json</code></p>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+	"manifest_version": 3,
+	"name": "חוסם מעקב מיילים",
+	"short_name": "חוסם מעקב",
+	"description": "חוסם תמונות מעקב שמדווחות לשולח שפתחת את המייל. פועל בג'ימייל בלבד ואינו שולח מידע החוצה.",
+	"version": "1.0.0",
+	"homepage_url": "https://github.com/n05331/trockerHE",
+	"background": { "service_worker": "service-worker.js", "type": "module" },
+	"action": {
+		"default_title": "חוסם מעקב מיילים – הגדרות",
+		"default_icon": { "16": "img/icon_16.png", "48": "img/icon_48.png", "128": "img/icon_128.png" }
+	},
+	"icons": { "16": "img/icon_16.png", "48": "img/icon_48.png", "128": "img/icon_128.png" },
+	"incognito": "split",
+	"content_scripts": [
+		{
+			"all_frames": false,
+			"js": ["click-heuristics.js", "trocker.js"],
+			"matches": ["https://mail.google.com/*"],
+			"run_at": "document_end"
+		}
+	],
+	"options_ui": { "open_in_tab": true, "page": "options.html" },
+	"permissions": ["declarativeNetRequest", "storage"],
+	"content_security_policy": {
+		"extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": ["img/tl.png", "img/td.png", "img/tr.png", "img/tlc.png", "img/tdc.png", "img/tracked.png", "img/trackedr.png"],
+			"matches": ["https://mail.google.com/*"]
+		}
+	],
+	"declarative_net_request": {
+		"rule_resources": [{ "id": "DNR_proxy_rules", "enabled": true, "path": "data/DNR_proxy_rules.json" }]
+	}
+}

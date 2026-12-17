@@ -1,11 +1,30 @@
-# Trocker
-This extension is an email Tracker Blocker, hence the name: Trocker!
+<div dir="rtl">
 
-More info is available in [WebstoreDesc.md](WebstoreDesc.md)
+# חוסם מעקב מיילים
 
-Homepage: [https://trockerapp.github.io](https://trockerapp.github.io)
+תוסף לכרום שחוסם בג'ימייל את תמונות המעקב שמדווחות לשולח שפתחת את המייל.
 
+- פועל רק ב-`mail.google.com`, בלי הרשאה לאתרים אחרים.
+- אינו שולח מידע לשום שרת של התוסף. ראה [מדיניות הפרטיות](PRIVACY.md).
+- בעברית ומימין לשמאל.
 
-## Star History
+## התקנה ידנית
 
-[![Star History Chart](https://api.star-history.com/svg?repos=trockerapp/trocker&type=Date)](https://star-history.com/#trockerapp/trocker&Date)
+1. לחץ למעלה על **Code** ואז **Download ZIP**, וחלץ למקום קבוע במחשב.
+2. פתח `chrome://extensions` והפעל "מצב פיתוח".
+3. לחץ "טעינת פריט unpacked" ובחר את התיקייה `extension`.
+4. רענן את ג'ימייל.
+
+כשנמצא מעקב, מופיעה מעטפה כחולה ליד שם השולח. **לחיצה עליה מאשרת את המעקב באותו מייל.**
+
+## מגבלות
+
+- תמונת מעקב בגודל רגיל, שנראית כמו לוגו או תמונה רגילה, לא תזוהה. לחסימה מלאה בחר בהגדרות ג'ימייל "יש לשאול לפני הצגת תמונות חיצוניות".
+- קישורי מעקב מסומנים אבל לא נחסמים.
+- התוסף פועל רק בדפדפן שבו הותקן, ולא באפליקציות דואר.
+
+## קרדיט ורישיון
+
+מבוסס על [Trocker](https://github.com/trockerapp/trocker) 3.5.1 מאת trockerapp, ברישיון [Apache 2.0](LICENSE). זו גרסה עצמאית, שאינה קשורה למפתחי Trocker ואינה מאושרת על ידם. פירוט השינויים נמצא בקובץ `extension/CHANGES.html`.
+
+</div>

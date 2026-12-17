@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- MODIFIED from Trocker 3.5.1 (commit 677a7f4): reduced to Gmail only, translated to Hebrew. See CHANGES.html -->
+<html lang="he" dir="rtl">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>חוסם מעקב מיילים – הגדרות</title>
+	<link rel="icon" href="img/icon_48.png">
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+	<div class="content">
+		<div class="title">
+			<h1><img src="img/icon_128.png" alt=""> חוסם מעקב מיילים</h1>
+			<div>הגדרות</div>
+		</div>
+		<form name="options_form" action="">
+			<div class="centeredsec">
+				<div class="option_name">חסימת מעקב:</div>
+				<div class="option_value">
+					<input type="checkbox" id="trockerEnableOpt">
+					<label for="trockerEnableOpt">פעיל</label>
+					<p>התוסף פועל רק בג'ימייל (<bdi dir="ltr">mail.google.com</bdi>). אחרי שינוי ההגדרה יש לרענן את ג'ימייל.</p>
+				</div>
+			</div>
+			<div class="centeredsec">
+				<div class="option_name">מונה עוקבים:</div>
+				<div class="option_value">
+					<input type="checkbox" id="showTrackerCountOpt">
+					<label for="showTrackerCountOpt">פעיל</label>
+					<p>מציג על סמל התוסף כמה עוקבים נמצאו בלשונית הנוכחית.<br>
+						<small>(המספר כולל תמונות מעקב נסתרות וגם קישורי מעקב)</small></p>
+				</div>
+			</div>
+			<div class="centeredsec">
+				<div class="option_name">סימון עוקבים:</div>
+				<div class="option_value">
+					<input type="checkbox" id="exposeLinksOpt">
+					<label for="exposeLinksOpt">פעיל</label>
+					<ul>
+						<li>תמונות מעקב נסתרות מסומנות במייל:
+							<img class="mark" src="img/tl.png" alt="עיגול כחול"> עוקב מוכר,
+							<img class="mark" src="img/td.png" alt="עיגול סגול"> עוקב שזוהה אוטומטית.</li>
+						<li>סמן העכבר משתנה מעל קישורי מעקב:
+							<img class="cursor" src="img/tlc.png" alt="סמן כחול"> קישור מוכר,
+							<img class="cursor" src="img/tdc.png" alt="סמן סגול"> קישור שזוהה אוטומטית.</li>
+						<li>מעטפה ליד שם השולח:
+							<img class="sign" src="img/tracked.png" alt="מעטפה כחולה"> נמצא מעקב במייל,
+							<img class="sign" src="img/trackedr.png" alt="מעטפה אדומה"> אישרת את המעקב במייל הזה.<br>
+							<strong>לחיצה על המעטפה הכחולה מאשרת לתמונות המעקב להיטען, והשולח עלול לראות שקראת.</strong></li>
+					</ul>
+				</div>
+			</div>
+			<div class="centeredsec hidden advancedItem">
+				<div class="option_name">יומן מפורט:</div>
+				<div class="option_value">
+					<input type="checkbox" id="verboseOpt">
+					<label for="verboseOpt">פעיל</label>
+					<p>רושם את פעולות התוסף בפירוט במסוף המפתחים של הדפדפן.</p>
+				</div>
+			</div>
+			<div class="centeredsec hidden advancedItem">
+				<div class="option_name">רשימות מותאמות:</div>
+				<div class="option_value">
+					<input type="checkbox" id="useCustomListsOpt">
+					<label for="useCustomListsOpt">פעיל</label>
+					<p>שימוש ברשימות משלך של עוקבים מוכרים.</p>
+					<div class="customLists hidden">
+						<label for="customOpenTrackersText">רשימת עוקבי פתיחה (בפורמט <bdi>JSON</bdi>):</label>
+						<textarea class="jsonOption" dir="ltr" spellcheck="false" id="customOpenTrackersText"></textarea>
+						<button type="button" id="customOpenTrackersRestore">שחזור ברירת המחדל</button>
+						<button type="button" id="customOpenTrackersSave">שמירה</button>
+						<span id="customOpenTrackersStatus"></span>
+					</div>
+					<div class="customLists hidden">
+						<label for="customClickTrackersText">רשימת עוקבי קישורים (בפורמט <bdi>JSON</bdi>):</label>
+						<textarea class="jsonOption" dir="ltr" spellcheck="false" id="customClickTrackersText"></textarea>
+						<button type="button" id="customClickTrackersRestore">שחזור ברירת המחדל</button>
+						<button type="button" id="customClickTrackersSave">שמירה</button>
+						<span id="customClickTrackersStatus"></span>
+						<p>אם משהו השתבש, כבה את "רשימות מותאמות", או לחץ "שחזור ברירת המחדל" ואז "שמירה" בשתי התיבות.</p>
+					</div>
+				</div>
+			</div>
+			<div class="centeredsec hidden advancedItem">
+				<div class="option_name">סימון לאיתור תקלות:</div>
+				<div class="option_value">
+					<input type="checkbox" id="debugOpt">
+					<label for="debugOpt">פעיל</label>
+					<p>צובע בג'ימייל את האזורים שהתוסף זיהה, למשל מיילים פתוחים.</p>
+				</div>
+			</div>
+			<div class="centeredsec">
+				<div class="option_name">נתונים:<br><span class="statsSinceDate" id="statsSinceDate"></span></div>
+				<div class="option_value">
+					<ul>
+						<li>תמונות מעקב: <span id="blockedOpenTrackers"></span> נחסמו, <span id="allowedOpenTrackers"></span> נטענו באישורך.</li>
+						<li>קישורי מעקב: <span id="exposedClickTrackers"></span> סומנו במיילים.</li>
+					</ul>
+				</div>
+			</div>
+			<div class="centeredsec hidden advancedItem" id="suspDomainsSection">
+				<div class="option_name">אתרים חשודים:</div>
+				<div class="option_value">
+					<p>אתרים לא מוכרים שזוהו אוטומטית כעוקבים. הרישום פועל רק כשהמצב המתקדם פעיל, ונשמר במחשב שלך בלבד. כדאי לבדוק כל אתר לפני שמוסיפים אותו לרשימות.</p>
+					<div class="susp_controls">
+						<label for="suspDomainsFilter">סינון:</label>
+						<select id="suspDomainsFilter">
+							<option value="all">הכול</option>
+							<option value="open">פתיחת מייל בלבד</option>
+							<option value="click">קישורים בלבד</option>
+						</select>
+						<button type="button" id="clearSuspDomainsBtn">ניקוי היומן</button>
+						<button type="button" id="saveSuspDomainsBtn">ייצוא לקובץ</button>
+						<label><input type="checkbox" id="redactSuspTokensOpt" checked> הסתרת מזהים אישיים</label>
+					</div>
+					<details class="susp_legend">
+						<summary>מה משמעות התוויות?</summary>
+						<dl id="suspBadgeLegend" class="susp_legend_list"></dl>
+					</details>
+					<div id="suspDomains">היומן ריק.</div>
+				</div>
+			</div>
+			<div class="centeredsec">
+				<div class="option_name">גרסה:</div>
+				<div class="option_value"><p><bdi dir="ltr" id="version"></bdi></p></div>
+			</div>
+			<div class="centeredsec">
+				<div class="option_name">מצב מתקדם:</div>
+				<div class="option_value">
+					<input type="checkbox" id="advancedOpt">
+					<label for="advancedOpt">פעיל</label>
+				</div>
+			</div>
+			<div class="message"><div id="status" role="status"></div></div>
+		</form>
+		<p class="footer">מבוסס על <a href="https://github.com/trockerapp/trocker" target="_blank" rel="noreferrer">Trocker</a> <bdi>3.5.1</bdi> מאת <bdi>trockerapp</bdi>, ברישיון <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noreferrer">Apache 2.0</a>. גרסה עצמאית שאינה קשורה למפתחי <bdi>Trocker</bdi>. <a href="CHANGES.html" target="_blank">פירוט השינויים</a> | <a href="https://github.com/n05331/trockerHE" target="_blank" rel="noreferrer">קוד המקור</a> | <a href="https://github.com/n05331/trockerHE/blob/master/PRIVACY.md" target="_blank" rel="noreferrer">מדיניות פרטיות</a></p>
+	</div>
+</body>
+<script src="lists.js" type="module"></script>
+<script src="tools.js" type="module"></script>
+<script src="options.js" type="module"></script>
+
+</html>
